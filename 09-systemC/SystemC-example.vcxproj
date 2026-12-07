@@ -29,8 +29,10 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
-    <IncludePath>$(ProjectDir)systemc-install\include;$(IncludePath)</IncludePath>
-    <LibraryPath>$(ProjectDir)systemc-install\lib;$(LibraryPath)</LibraryPath>
+    <SystemCRoot Condition="'$(SystemCRoot)'==''">$(SYSTEMC_ROOT)</SystemCRoot>
+    <SystemCRoot Condition="'$(SystemCRoot)'==''">$(ProjectDir)systemc-install</SystemCRoot>
+    <IncludePath>$(SystemCRoot)\include;$(IncludePath)</IncludePath>
+    <LibraryPath>$(SystemCRoot)\lib;$(LibraryPath)</LibraryPath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>

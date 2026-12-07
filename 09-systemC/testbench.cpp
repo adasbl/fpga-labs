@@ -39,7 +39,7 @@ int sc_main(int, char*[]) {
     rst_i.write(false);
     check_at(21, 0);
 
-    // Pelny cykl i dwa kroki nastepnego. Sprawdzamy oba zbocza zegara.
+    // Check both clock edges for one full cycle and two more steps.
     const unsigned expected[] = {1, 3, 2, 6, 7, 5, 4, 0, 1, 3};
     unsigned rising_edge = 30;
     for (unsigned state : expected) {
@@ -60,4 +60,5 @@ int sc_main(int, char*[]) {
     sc_start(10, SC_NS);
 
     sc_close_vcd_trace_file(trace);
+    return errors == 0 ? 0 : 1;
 }
