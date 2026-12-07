@@ -32,6 +32,9 @@ if {[get_ips -quiet fifo_mem] eq ""} {
     create_ip -name fifo_generator -vendor xilinx.com -library ip -version 13.2 \
         -module_name fifo_mem -dir $ip_dir
 }
+if {[get_property IS_LOCKED [get_ips fifo_mem]]} {
+    upgrade_ip [get_ips fifo_mem]
+}
 set_property -dict [list \
     CONFIG.Fifo_Implementation {Common_Clock_Distributed_RAM} \
     CONFIG.Input_Data_Width {8} \
